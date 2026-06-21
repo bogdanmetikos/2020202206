@@ -1,0 +1,63 @@
+<div class="profile-grid">
+  <form [formGroup]="profileForm" (ngSubmit)="onProfileSubmit()">
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Moj profil</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Ime</mat-label>
+          <input matInput formControlName="firstName">
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Prezime</mat-label>
+          <input matInput formControlName="lastName">
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Telefon</mat-label>
+          <input matInput formControlName="phone">
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Adresa</mat-label>
+          <input matInput formControlName="address">
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Omiljene vrste igračaka</mat-label>
+          <input matInput formControlName="favoriteTypes">
+        </mat-form-field>
+      </mat-card-content>
+      <mat-card-actions>
+        <button matButton type="submit">
+          <mat-icon>save</mat-icon> Sačuvaj izmene
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </form>
+
+  <form [formGroup]="passwordForm" (ngSubmit)="onPasswordSubmit()">
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Promena lozinke</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Trenutna lozinka</mat-label>
+          <input matInput type="password" formControlName="current">
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nova lozinka</mat-label>
+          <input matInput type="password" formControlName="new">
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Ponovi lozinku</mat-label>
+          <input matInput type="password" formControlName="repeat">
+        </mat-form-field>
+      </mat-card-content>
+      <mat-card-actions>
+        <button matButton type="submit">
+          <mat-icon>key</mat-icon> Promeni lozinku
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </form>
+</div>

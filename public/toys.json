@@ -1,0 +1,133 @@
+[
+  {
+    "toyId": 1,
+    "name": "Drvena slagalica \"Šumske životinje\"",
+    "description": "Slagalica od 24 drvena dela sa motivima šumskih životinja.",
+    "type": "slagalica",
+    "ageGroup": "3-6 godina",
+    "targetGroup": "svi",
+    "productionDate": "2024-03-12",
+    "price": 1290,
+    "image": "🧩",
+    "reviews": [
+      { "author": "Mama Jovane", "authorType": "roditelj", "text": "Kvalitetno drvo, dete obožava.", "rating": 5 },
+      { "author": "Luka", "authorType": "dete", "text": "Lepo se slaže!", "rating": 4 }
+    ]
+  },
+  {
+    "toyId": 2,
+    "name": "Slikovnica \"Mali princ\"",
+    "description": "Ilustrovana slikovnica sa tvrdim koricama.",
+    "type": "slikovnica",
+    "ageGroup": "4-8 godina",
+    "targetGroup": "svi",
+    "productionDate": "2023-11-05",
+    "price": 990,
+    "image": "📖",
+    "reviews": [
+      { "author": "Tata Marka", "authorType": "roditelj", "text": "Prelepe ilustracije.", "rating": 5 }
+    ]
+  },
+  {
+    "toyId": 3,
+    "name": "Akciona figura \"Robot Zaštitnik\"",
+    "description": "Pokretljiva figura robota visine 25cm.",
+    "type": "figura",
+    "ageGroup": "6-12 godina",
+    "targetGroup": "dečak",
+    "productionDate": "2024-01-20",
+    "price": 2490,
+    "image": "🤖",
+    "reviews": []
+  },
+  {
+    "toyId": 4,
+    "name": "Plišani karakter \"Zeka Bata\"",
+    "description": "Mekani plišani zeka, idealan za najmlađe.",
+    "type": "karakter",
+    "ageGroup": "0-3 godine",
+    "targetGroup": "svi",
+    "productionDate": "2024-06-01",
+    "price": 1490,
+    "image": "🐰",
+    "reviews": [
+      { "author": "Baka Mira", "authorType": "roditelj", "text": "Mekan i bezbedan.", "rating": 5 }
+    ]
+  },
+  {
+    "toyId": 5,
+    "name": "Kocke \"Grad\" (120 delova)",
+    "description": "Set kocki za gradnju grada.",
+    "type": "konstruktor",
+    "ageGroup": "5-10 godina",
+    "targetGroup": "dečak",
+    "productionDate": "2023-09-15",
+    "price": 3290,
+    "image": "🧱",
+    "reviews": []
+  },
+  {
+    "toyId": 6,
+    "name": "Lutka \"Bela princeza\"",
+    "description": "Lutka sa haljinom i dodacima za češljanje.",
+    "type": "figura",
+    "ageGroup": "3-8 godina",
+    "targetGroup": "devojčica",
+    "productionDate": "2024-02-10",
+    "price": 1890,
+    "image": "👸",
+    "reviews": [
+      { "author": "Ana", "authorType": "dete", "text": "Najlepša lutka!", "rating": 5 }
+    ]
+  },
+  {
+    "toyId": 7,
+    "name": "Edukativna slagalica \"Brojevi i slova\"",
+    "description": "Slagalica za učenje brojeva i slova kroz igru.",
+    "type": "slagalica",
+    "ageGroup": "3-6 godina",
+    "targetGroup": "svi",
+    "productionDate": "2024-04-22",
+    "price": 1190,
+    "image": "🔤",
+    "reviews": []
+  },
+  {
+    "toyId": 8,
+    "name": "Slikovnica \"Bajke sveta\"",
+    "description": "Zbirka najlepših svetskih bajki sa ilustracijama.",
+    "type": "slikovnica",
+    "ageGroup": "5-9 godina",
+    "targetGroup": "devojčica",
+    "productionDate": "2023-12-01",
+    "price": 1290,
+    "image": "📚",
+    "reviews": []
+  },
+  {
+    "toyId": 9,
+    "name": "Auto na daljinski \"Trkač\"",
+    "description": "Trkački auto na daljinsko upravljanje, domet 30m.",
+    "type": "vozilo",
+    "ageGroup": "6-12 godina",
+    "targetGroup": "dečak",
+    "productionDate": "2024-05-18",
+    "price": 3990,
+    "image": "🚗",
+    "reviews": [
+      { "author": "Tata Nikole", "authorType": "roditelj", "text": "Brz i izdržljiv.", "rating": 4 }
+    ]
+  },
+  {
+    "toyId": 10,
+    "name": "Društvena igra \"Putovanje\"",
+    "description": "Porodična društvena igra za 2-4 igrača.",
+    "type": "igra",
+    "ageGroup": "7-99 godina",
+    "targetGroup": "svi",
+    "productionDate": "2023-10-30",
+    "price": 2190,
+    "image": "🎲",
+    "reviews": []
+  }
+]

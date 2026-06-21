@@ -1,0 +1,67 @@
+@if (currentUser(); as user) {
+<h1>Korpa rezervacija</h1>
+
+@if (user.data.length === 0) {
+<p class="muted">Korpa je prazna. Rezervišite igračke na <a routerLink="/">početnoj stranici</a>.</p>
+}
+
+@for (r of user.data; track $index) {
+<mat-card class="cart-card" appearance="outlined">
+  <mat-card-content>
+    <div class="row">
+      <div class="grow">
+        <h2 class="toy-name">{{r.toyName}}</h2>
+        <p class="price">{{r.price}} RSD</p>
+      </div>
+      <span class="badge badge-{{r.status}}">{{r.status}}</span>
+    </div>
+
+    @if (r.status === 'rezervisano') {
+    <div class="note-row">
+      <mat-form-field appearance="outline" class="grow">
+        <mat-label>Napomena</mat-label>
+        <input matInput #noteInput [value]="r.note" placeholder="izmenite napomenu">
+      </mat-form-field>
+      <button matButton (click)="saveNote(r, noteInput.value)">
+        <mat-icon>save</mat-icon> Sačuvaj
+      </button>
+    </div>
+    }
+    @if (r.note && r.status !== 'rezervisano') {
+    <p class="muted">Napomena: {{r.note}}</p>
+    }
+
+    @if (r.status === 'pristiglo') {
+    <div class="rating">
+      <span>Vaša ocena:</span>
+      @for (n of [1, 2, 3, 4, 5]; track n) {
+      <mat-icon class="star" role="button" (click)="rate(r, n)">{{ r.rating >= n ? 'star' : 'star_border' }}</mat-icon>
+      }
+    </div>
+    }
+  </mat-card-content>
+  <mat-card-actions>
+    @if (r.status === 'rezervisano') {
+    <button matButton (click)="arrive(r)">
+      <mat-icon>inventory_2</mat-icon> Prispelo
+    </button>
+    <button matButton (click)="cancel(r)">
+      <mat-icon>cancel</mat-icon> Otkaži
+    </button>
+    } @else if (r.status === 'pristiglo') {
+    <button matButton (click)="remove(r)">
+      <mat-icon>delete</mat-icon> Obriši
+    </button>
+    }
+  </mat-card-actions>
+</mat-card>
+}
+
+@if (user.data.length > 0) {
+<mat-card class="cart-card total" appearance="outlined">
+  <mat-card-content>
+    <strong>Ukupna cena (bez otkazanih): {{total()}} RSD</strong>
+  </mat-card-content>
+</mat-card>
+}
+}

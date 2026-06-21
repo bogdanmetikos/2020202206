@@ -1,0 +1,26 @@
+<mat-toolbar class="nav">
+  <a class="brand" routerLink="/">🧸 Prodavnica igračaka</a>
+  <span class="spacer"></span>
+  <a matButton routerLink="/">
+    <mat-icon>home</mat-icon> Početna
+  </a>
+  @if (hasAuth()) {
+  <a matButton routerLink="/cart">
+    <mat-icon>shopping_cart</mat-icon> Korpa
+  </a>
+  <a matButton routerLink="/profile">
+    <mat-icon>person</mat-icon> Profil
+  </a>
+  <button matButton (click)="logoutNow()">
+    <mat-icon>logout</mat-icon> Odjava
+  </button>
+  } @else {
+  <a matButton routerLink="/login">
+    <mat-icon>login</mat-icon> Prijava
+  </a>
+  }
+</mat-toolbar>
+
+<div class="wrapper">
+  <router-outlet />
+</div>

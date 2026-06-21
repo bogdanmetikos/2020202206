@@ -1,0 +1,74 @@
+.cart-card {
+    max-width: 760px;
+    margin-bottom: 12px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.grow {
+    flex: 1;
+}
+
+.toy-name {
+    font-size: 1.15rem;
+    margin: 0;
+}
+
+.price {
+    font-weight: 700;
+    margin: 4px 0 0;
+}
+
+.note-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: 12px;
+}
+
+.star {
+    color: #f5b301;
+    cursor: pointer;
+}
+
+.badge {
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.badge-rezervisano {
+    background: #8a6d00;
+    color: #fff3cd;
+}
+
+.badge-pristiglo {
+    background: #1b5e20;
+    color: #d7f5da;
+}
+
+.badge-otkazano {
+    background: #7f1d1d;
+    color: #fde0e0;
+}
+
+.muted {
+    color: gray;
+}
+
+.total {
+    font-size: 1.1rem;
+}

@@ -1,0 +1,43 @@
+.details-card {
+    margin: 12px 0;
+    max-width: 760px;
+}
+
+.head {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.toy-image-lg {
+    font-size: 110px;
+}
+
+.review-card {
+    max-width: 760px;
+    margin-bottom: 10px;
+}
+
+.review-head {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.star-text {
+    color: #f5b301;
+    margin-left: auto;
+}
+
+.review-text {
+    margin: 6px 0 0;
+}
+
+.muted {
+    color: gray;
+}
+
+.center {
+    text-align: center;
+}

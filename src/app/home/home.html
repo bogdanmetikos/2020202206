@@ -1,0 +1,93 @@
+@if (allToys().length > 0) {
+<mat-card class="search-card" appearance="outlined">
+  <mat-card-content>
+    <div class="search-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Naziv</mat-label>
+        <input matInput [(ngModel)]="criteria.name" (ngModelChange)="search()">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Opis</mat-label>
+        <input matInput [(ngModel)]="criteria.description" (ngModelChange)="search()">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Tip</mat-label>
+        <select matNativeControl [(ngModel)]="criteria.type" (ngModelChange)="search()">
+          <option value="all">Svi tipovi</option>
+          @for (t of getTypes(); track $index) {
+          <option [value]="t">{{t}}</option>
+          }
+        </select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Uzrast</mat-label>
+        <select matNativeControl [(ngModel)]="criteria.ageGroup" (ngModelChange)="search()">
+          <option value="all">Svi uzrasti</option>
+          @for (a of getAgeGroups(); track $index) {
+          <option [value]="a">{{a}}</option>
+          }
+        </select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Ciljna grupa</mat-label>
+        <select matNativeControl [(ngModel)]="criteria.targetGroup" (ngModelChange)="search()">
+          <option value="all">Sve grupe</option>
+          <option value="devojčica">devojčica</option>
+          <option value="dečak">dečak</option>
+          <option value="svi">svi</option>
+        </select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Datum proizvodnje (od)</mat-label>
+        <input matInput type="date" [(ngModel)]="criteria.productionDate" (ngModelChange)="search()">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Maksimalna cena (RSD)</mat-label>
+        <input matInput inputmode="numeric" [(ngModel)]="criteria.maxPrice" (ngModelChange)="search()">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Recenzija sadrži</mat-label>
+        <input matInput [(ngModel)]="criteria.review" (ngModelChange)="search()">
+      </mat-form-field>
+    </div>
+    <button matButton (click)="reset()">
+      <mat-icon>clear</mat-icon> Poništi filtere
+    </button>
+  </mat-card-content>
+</mat-card>
+
+<p class="count">Pronađeno igračaka: {{toys().length}}</p>
+
+@if (toys().length > 0) {
+<div class="container">
+  @for (toy of toys(); track toy.toyId) {
+  <mat-card class="toy-card" appearance="outlined">
+    <mat-card-content>
+      <div class="toy-image">{{toy.image}}</div>
+      <h2 class="toy-name">{{toy.name}}</h2>
+      <p class="muted">{{toy.type}} · {{toy.ageGroup}} · {{toy.targetGroup}}</p>
+      <p>{{toy.description}}</p>
+      <p class="rating-line">
+        @if (toy.reviews.length > 0) {
+        <mat-icon class="star">star</mat-icon> {{averageRating(toy)}} ({{toy.reviews.length}})
+        } @else {
+        <span class="muted">Nema recenzija</span>
+        }
+      </p>
+      <p class="price">{{toy.price}} RSD</p>
+    </mat-card-content>
+    <mat-card-actions>
+      <a matButton [routerLink]="`/details/${toy.toyId}`">
+        <mat-icon>info</mat-icon> Detalji
+      </a>
+      <a matButton [routerLink]="`/details/${toy.toyId}/book`">
+        <mat-icon>bookmark</mat-icon> Rezerviši
+      </a>
+    </mat-card-actions>
+  </mat-card>
+  }
+</div>
+} @else {
+<p class="muted center">Nema igračaka po zadatim kriterijumima.</p>
+}
+}

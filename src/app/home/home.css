@@ -1,0 +1,60 @@
+.search-card {
+    margin-bottom: 20px;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0 16px;
+}
+
+.search-grid mat-form-field {
+    width: 100%;
+}
+
+.toy-card {
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+}
+
+.toy-image {
+    font-size: 64px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toy-name {
+    font-size: 1.1rem;
+    margin: 6px 0;
+}
+
+.price {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.rating-line {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.star {
+    color: #f5b301;
+    vertical-align: middle;
+}
+
+.muted {
+    color: gray;
+}
+
+.count {
+    margin: 6px 0 14px;
+}
+
+.center {
+    text-align: center;
+}

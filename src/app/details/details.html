@@ -1,0 +1,45 @@
+@if (toy(); as t) {
+<a matButton routerLink="/">
+  <mat-icon>arrow_back</mat-icon> Nazad na ponudu
+</a>
+
+<mat-card class="details-card" appearance="outlined">
+  <mat-card-content>
+    <div class="head">
+      <div class="toy-image-lg">{{t.image}}</div>
+      <div>
+        <h1>{{t.name}}</h1>
+        <p>{{t.description}}</p>
+      </div>
+    </div>
+    <mat-list>
+      <mat-list-item>Tip: <strong>{{t.type}}</strong></mat-list-item>
+      <mat-list-item>Uzrast: <strong>{{t.ageGroup}}</strong></mat-list-item>
+      <mat-list-item>Ciljna grupa: <strong>{{t.targetGroup}}</strong></mat-list-item>
+      <mat-list-item>Datum proizvodnje: <strong>{{t.productionDate}}</strong></mat-list-item>
+      <mat-list-item>Cena: <strong>{{t.price}} RSD</strong></mat-list-item>
+    </mat-list>
+  </mat-card-content>
+  <mat-card-actions>
+    <a matButton [routerLink]="`/details/${t.toyId}/book`">
+      <mat-icon>bookmark</mat-icon> Rezerviši
+    </a>
+  </mat-card-actions>
+</mat-card>
+
+<h2 class="center">Recenzije korisnika</h2>
+@if (t.reviews.length === 0) {
+<p class="muted center">Još nema recenzija za ovu igračku.</p>
+}
+@for (r of t.reviews; track $index) {
+<mat-card class="review-card" appearance="outlined">
+  <mat-card-content>
+    <div class="review-head">
+      <strong>{{r.author}}</strong> <span class="muted">({{r.authorType}})</span>
+      <span class="star-text">{{stars(r.rating)}}</span>
+    </div>
+    <p class="review-text">{{r.text}}</p>
+  </mat-card-content>
+</mat-card>
+}
+}

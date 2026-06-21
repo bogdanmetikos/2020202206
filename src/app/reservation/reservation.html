@@ -1,0 +1,33 @@
+@if (toy(); as t) {
+<a matButton routerLink="/">
+  <mat-icon>arrow_back</mat-icon> Nazad
+</a>
+
+<mat-card class="auth-card" appearance="outlined">
+  <mat-card-content>
+    <div class="toy-image-lg">{{t.image}}</div>
+    <h1>Rezervacija</h1>
+    <form [formGroup]="form!" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Naziv</mat-label>
+        <input matInput formControlName="name">
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Tip</mat-label>
+        <input matInput formControlName="type">
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Cena</mat-label>
+        <input matInput formControlName="price">
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Napomena (opciono)</mat-label>
+        <input matInput formControlName="note" placeholder="npr. spakovati kao poklon">
+      </mat-form-field>
+      <button matButton type="submit">
+        <mat-icon>bookmark</mat-icon> Rezerviši
+      </button>
+    </form>
+  </mat-card-content>
+</mat-card>
+}
